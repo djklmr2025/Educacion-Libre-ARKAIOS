@@ -4203,6 +4203,21 @@ Ejemplo:
         })();
     </script>
 
+<script type="module">
+/* Botón cerrar sesión ARKAIOS EDU (Nina 2026-12-29) */
+import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+const cfg={apiKey:"AIzaSyD-ceCiJPVnLlepVBcMBhLABJEC771uypM",authDomain:"arkaios-world.firebaseapp.com",projectId:"arkaios-world",appId:"1:502663599735:web:d702f5242ff9672e9c9872"};
+try{
+ const app=getApps().length?getApps()[0]:initializeApp(cfg);
+ const auth=getAuth(app);
+ const btn=document.createElement('button');
+ btn.textContent='Cerrar sesión'; btn.id='arkLogoutBtn';
+ btn.style.cssText='position:fixed;right:14px;bottom:14px;z-index:9999;background:#1c2335;color:#e8ecff;border:1px solid #333c63;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4)';
+ btn.onclick=async()=>{ try{await signOut(auth);}catch(e){} sessionStorage.removeItem('ark_user'); localStorage.removeItem('ark_user'); location.href='/login.html'; };
+ onAuthStateChanged(auth,u=>{ if(u||sessionStorage.getItem('ark_user')) document.body.appendChild(btn); });
+}catch(e){}
+</script>
 </body>
 
 </html>
